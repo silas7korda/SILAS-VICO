@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-serif: "Libre Baskerville", serif;
+  --color-vjx-red: #E11D48; /* Vibrant Rose-Red */
+  --color-vjx-dark: #0A0A0A;
+  --color-vjx-gray: #171717;
+
+  --animate-marquee: marquee 20s linear infinite;
+  --perspective-1000: 1000px;
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-vjx-dark text-white font-sans antialiased selection:bg-vjx-red selection:text-white;
+  }
+}
+
+.editorial-title {
+  @apply font-display font-black uppercase tracking-tighter leading-[0.85];
+}
+
+.flyer-heading {
+  @apply font-serif font-bold uppercase leading-tight tracking-tight;
+}
+
+.input-field {
+  @apply w-full px-0 py-4 bg-transparent border-b-2 border-white/10 text-white transition-all duration-300 focus:border-vjx-red outline-none text-lg placeholder:text-white/20;
+  transform-style: preserve-3d;
+}
+
+.input-field:focus {
+  transform: translateZ(10px);
+}
+
+select.input-field {
+  @apply appearance-none cursor-pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 1.5rem;
+}
+
+select.input-field option {
+  @apply bg-vjx-gray text-white py-4;
+}
+
+.marquee-container {
+  @apply overflow-hidden whitespace-nowrap flex;
+}
+
+.marquee-content {
+  @apply flex animate-marquee;
+}
+
+.btn-primary {
+  @apply px-8 py-4 bg-vjx-red text-white font-display font-bold uppercase tracking-widest transition-all duration-300 hover:bg-white hover:text-vjx-dark active:scale-95 disabled:opacity-20 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply px-8 py-4 bg-transparent text-white border-2 border-white/10 font-display font-bold uppercase tracking-widest transition-all duration-300 hover:border-white active:scale-95;
+}
+
+.step-indicator-active {
+  @apply w-12 h-1 bg-vjx-red;
+}
+
+.step-indicator-inactive {
+  @apply w-12 h-1 bg-white/10;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-vjx-dark;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-vjx-red/50 hover:bg-vjx-red;
+}
